@@ -379,14 +379,26 @@ app.post("/api/update-status", async (req, res) => {
 const { getPgStructureQuery } = mainQueries;
 
 app.post("/api/getPostgreSQLStructure", async (req, res) => {
-  const { endpoint } = req.body;
+  const { endpoint, selectedSchema } = req.body;
   try {
-    const postgreSQL_query = () =>
-      (endpoint === "World" && pool2.query(getPgStructureQuery)) ||
-      (endpoint === "Movie" && pool3.query(getPgStructureQuery)) ||
-      (endpoint === "Euro" && pool4.query(getPgStructureQuery)) ||
-      (endpoint === "Teachers" && pool5.query(getPgStructureQuery)) ||
-      (endpoint === "Buses" && pool6.query(getPgStructureQuery));
+    const postgreSQL_query = () => {
+
+      if (endpoint === "PostgreSQL") {
+        if (!["students", "hospital"].includes(selectedSchema)) {
+          throw new Error("Ungültiges Schema");
+        }
+        return pool.query(getPgStructureQuery, [selectedSchema]);
+      }
+
+      return (
+      (endpoint === "World" && pool2.query(getPgStructureQuery, ["public"])) ||
+      (endpoint === "Movie" && pool3.query(getPgStructureQuery, ["public"])) ||
+      (endpoint === "Euro" && pool4.query(getPgStructureQuery, ["public"])) ||
+      (endpoint === "Teachers" && pool5.query(getPgStructureQuery, ["public"])) ||
+      (endpoint === "Buses" && pool6.query(getPgStructureQuery, ["public"]))
+      );
+
+    }
     let result = await executeQueryWithTimeout(postgreSQL_query, 50000);
 
     tables_set = new Set();
@@ -458,6 +470,7 @@ app.post("/api/execute-sql", async (req, res) => {
     taskAreaId,
     maxPoints_SQL,
     feedback_on,
+    selectedSchema,
   } = req.body;
 
   const isFeedbackOn =
@@ -467,6 +480,20 @@ app.post("/api/execute-sql", async (req, res) => {
     feedback_on === "1";
 
   try {
+
+    if (endpoint === "PostgreSQL" && selectedSchema) {
+      if (!["students", "hospital"].includes(selectedSchema)) {
+        return res.status(400).json({ error: "Ungültiges Schema." });
+      }
+
+      await pool.query(`SET search_path TO ${selectedSchema}, public`);
+      const queryResult = await pool.query(execQuery);
+
+      return res.json({
+        userQueryResult: queryResult.rows,
+      });
+    }
+
     // Execute user's SQL query
     let userQueryResult = [{}];
     let queryFeedback_new = "";
@@ -1017,23 +1044,23 @@ app.post("/api/LLMfeedback", async (req, res) => {
     const prompt = ` You are a helpful tutor.
       Provide clear, constructive feedback that helps the student understand their mistake and how to improve their answer,
       based on the following information:
-      The exersice questiondata: "${questionData}"
-      The correct sample answer: "${correctAnswer}"
-      The Student Answer: "${studentAnswer}"
+      Exercise question data: "${questionData}"
+      Correct sample answer: "${correctAnswer}"
+      Student's answer: "${studentAnswer}"
       
 
-      The students have to find the correct query themself, so do provide only a hint in your output without a solution query.
+      The students have to find the correct query themselves, so do provide only a hint in your output without a solution query.
       Also limit your output to 1 or 2 sentences.
 
-      Format it strictly following exact structure, with no additional text, special characters, Markdown, Brackets or deviations
+      Format it strictly following the exact structure, with no additional text, special characters, Markdown, Brackets or deviations
       and be precise about which table etc is needed in order to understand their mistake and how to improve their answer:
       "(1) Lerntipp: [learning tip text]",
       and ensure the actual learning tip appears only after "Lerntipp:".
-      If more than one learning tip is really necessary, seperate them with "\n" and increase the number in ( ) with 1,
+      If more than one learning tip is really necessary, separate them with "\n" and increase the number in ( ) with 1,
       exactly as the following structure:
       "(1) Lerntipp: [learning tip text]\n(2) Lerntipp: [learning tip text]".
 
-      Ensure the learning tip(s) are for german speakers, clear, educational, and supportive, but do not stretch them unnaturally.
+      Ensure the learning tip(s) are for German speakers, clear, educational, and supportive, but do not stretch them unnaturally.
       `; 
       /* const CATEGORIES = [
   "CORRECT",

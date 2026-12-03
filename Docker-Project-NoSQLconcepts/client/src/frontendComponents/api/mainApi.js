@@ -31,9 +31,9 @@ export const fetchTasksData = async (areaId) => {
 };
 
 
-export const fetchDbStructure = async (endpoint) => {
+export const fetchDbStructure = async (endpoint, selectedSchema) => {
   try {
-    const response = await axios.post(`${API_URL}/getPostgreSQLStructure`, {endpoint});
+    const response = await axios.post(`${API_URL}/getPostgreSQLStructure`, {endpoint, selectedSchema});
     return response;
   } catch (error) {
     console.error("Error fetching area names:", error);

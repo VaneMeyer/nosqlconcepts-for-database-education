@@ -11,7 +11,7 @@ import {
 import DbStructureTablePostgres from "./db_structures/postgres_structure";
 import { fetchDbStructure } from "../../api/mainApi";
 
-function DbAccordion({ endpoint }) {
+function DbAccordion({ endpoint, selectedSchema }) {
   const [dbTable, setDbTable] = useState(null);
   const [showDbStructure, setShowDbStructure] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -31,7 +31,7 @@ function DbAccordion({ endpoint }) {
     setError(null);
 
     try {
-      const { data } = await fetchDbStructure(endpoint);
+      const { data } = await fetchDbStructure(endpoint, selectedSchema);
 
       const tableStructure = DbStructureTablePostgres(
         data.tables,

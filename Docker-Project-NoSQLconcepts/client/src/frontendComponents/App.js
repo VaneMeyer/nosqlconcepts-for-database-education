@@ -26,6 +26,7 @@ import NewInformationC from "./pages/information.jsx";
 import QuizTaskSheet from "./pages/quizSheet.jsx";
 import { BBCquizQuestions, joinquiz2Questions, joinquizQuestions, nestedselectquizQuestions, selectquizQuestions, selfjoinquizQuestions, sumandcountquizQuestions, usingnullquizQuestions } from "./data/quizData";
 import AITutor from "./pages/aiTutor.jsx";
+import TestingAreaC from "./pages/testingArea.jsx";
 
 const AuthContext = createContext();
 
@@ -122,6 +123,7 @@ const AppRoutes = ({ assignments }) => {
     { path: "/joinquiz2", element: <QuizTaskSheet title="joinquiz2" tasks={joinquiz2Questions} /> },
     { path: "/usingnullquiz", element: <QuizTaskSheet title="usingnullquiz" tasks={usingnullquizQuestions} /> },
     { path: "/selfjoinquiz", element: <QuizTaskSheet title="selfjoinquiz" tasks={selfjoinquizQuestions} /> },
+    { path: "/testing-area", element: <TestingAreaC /> },
 
     { path: "*", element: <Navigate to="/" /> },
   ];

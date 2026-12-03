@@ -296,7 +296,9 @@ export default function CardContainer() {
                           transition: "all 0.2s ease",
                         }}
                       >
-                        {endpointIcons[assignment.endpoint]}
+                        {assignment.link === "testing-area"
+                          ? <StorageIcon />
+                          : endpointIcons[assignment.endpoint]}
                       </Box>
 
                       {/* TITLE */}
@@ -452,9 +454,11 @@ export default function CardContainer() {
                     </Box>
 
                     {/* PROGRESS */}
-                    <Box sx={{ width: "100%" }}>
-                      <ProgressWithLabel area_id={assignment.area_id} />
-                    </Box>
+                    {assignment.link !== "testing-area" && (
+                      <Box sx={{ width: "100%" }}>
+                        <ProgressWithLabel area_id={assignment.area_id} />
+                      </Box>
+                    )}
                   </Box>
                 </Box>
               </CardActionArea>

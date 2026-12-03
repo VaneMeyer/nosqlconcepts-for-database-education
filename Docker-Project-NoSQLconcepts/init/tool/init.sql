@@ -39,6 +39,19 @@ CREATE TABLE IF NOT EXISTS tool.task_areas
     CONSTRAINT task_areas_pkey PRIMARY KEY (area_id)
 );
 
+INSERT INTO tool.task_areas (
+    area_id,
+    area_name,
+    descr,
+    link,
+    endpoint,
+    is_active,
+    feedback_on
+)
+VALUES (10, 'SQL Testing Area', 'Daten: Students & Hospital', 'testing-area',
+        'PostgreSQL', true, false)
+ON CONFLICT (area_id) DO NOTHING;
+
 INSERT INTO tool.task_areas
 (
     area_id,
