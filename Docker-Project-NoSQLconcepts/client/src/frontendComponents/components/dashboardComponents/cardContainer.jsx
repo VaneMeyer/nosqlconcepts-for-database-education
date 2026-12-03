@@ -313,7 +313,7 @@ export default function CardContainer() {
                             letterSpacing: "-0.3px",
                           }}
                         >
-                          {assignment.area_name}
+                          {assignment.area_id} : {assignment.area_name}
                         </Typography>
 
                         <Typography
@@ -424,8 +424,8 @@ export default function CardContainer() {
                             fontWeight: 600,
                           }}
                         >
-                          Bereich öffnen
-                          <Box
+                          {/* Bereich öffnen */}
+                         {/*  <Box
                             component="span"
                             sx={{
                               ml: 0.7,
@@ -434,7 +434,7 @@ export default function CardContainer() {
                             }}
                           >
                             →
-                          </Box>
+                          </Box> */}
                         </Typography>
                       ) : (
                         <Box

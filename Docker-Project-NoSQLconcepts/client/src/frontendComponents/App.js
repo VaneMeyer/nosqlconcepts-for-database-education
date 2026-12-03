@@ -27,6 +27,7 @@ import QuizTaskSheet from "./pages/quizSheet.jsx";
 import { BBCquizQuestions, joinquiz2Questions, joinquizQuestions, nestedselectquizQuestions, selectquizQuestions, selfjoinquizQuestions, sumandcountquizQuestions, usingnullquizQuestions } from "./data/quizData";
 import AITutor from "./pages/aiTutor.jsx";
 import TestingAreaC from "./pages/testingArea.jsx";
+import StatisticsC from "./pages/StatisticsC_updated.jsx";
 
 const AuthContext = createContext();
 
@@ -99,6 +100,10 @@ const AppRoutes = ({ assignments }) => {
     {
       path: "/ai-tutor",
       element: <ProtectedRoute element={<AITutor />} isAdminRoute />,
+    },
+    {
+      path: "/statistics",
+      element: <ProtectedRoute element={<StatisticsC />} isAdminRoute/>,
     },
     {
       path: "/manage-users",
