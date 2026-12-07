@@ -27,6 +27,8 @@ Backend
     - services (ai tutor evaluator services)
     - index.js (main server file)
     - Dockerfile
+ 
+Set all secrets, credentials, Api keys in env.samples and rename to .env
 
 
 
