@@ -28,7 +28,7 @@ Backend
     - index.js (main server file)
     - Dockerfile
  
-Set all secrets, credentials, Api keys in env.samples and rename to .env
+Set all secrets, credentials, Api keys in .env.sample and rename to .env
 
 
 
