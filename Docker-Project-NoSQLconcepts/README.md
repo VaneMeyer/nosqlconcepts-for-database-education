@@ -4,7 +4,7 @@
 
 React Frontend:
 - client 
-  - public ()
+  - public (static data)
   - src (includes all frontend components and custom_ace_files for syntax highlighting)
   - Dockerfile
 
